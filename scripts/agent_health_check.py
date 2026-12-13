@@ -26,12 +26,7 @@ def check_local_env():
     print("\n🔍 Checking Local Environment...")
     load_dotenv()
 
-    required_vars = ["ALPACA_API_KEY", "ALPACA_SECRET_KEY", "POSTGRES_USER", "POSTGRES_PASSWORD", "POSTGRES_DB", "POSTGRES_HOST", "POSTGRES_PORT"]
-
-    # Check for POSTGRES_URL as an alternative or addition
-    if not os.getenv("POSTGRES_URL"):
-         # Construct it or check individual parts
-         pass
+    required_vars = ["ALPACA_API_KEY", "ALPACA_SECRET_KEY", "POSTGRES_URL"]
 
     missing = [v for v in required_vars if not os.getenv(v)]
 
@@ -45,12 +40,12 @@ def check_local_env():
 
 async def check_postgres():
     print("\n🔍 Checking PostgreSQL Connection...")
+    from sqlalchemy import text
     
     try:
         client = await PostgresClient.get_instance()
-        # Verify connection by running a simple query
         async with client._connection() as conn:
-            await conn.execute("SELECT 1")
+            await conn.execute(text("SELECT 1"))
             
         print("✅ PostgreSQL connection successful.")
         return True
@@ -71,7 +66,7 @@ async def main():
     if not postgres_ok:
         sys.exit(1)
 
-    print("\nSummary: Basic checks completed.")
+    print("\n✅ All checks passed. System ready.")
 
 
 if __name__ == "__main__":

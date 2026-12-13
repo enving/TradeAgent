@@ -47,21 +47,43 @@ ALPACA_PAPER=true
 
 ### 3. Application Setup
 
-Create a virtual environment and install dependencies:
+#### Option A: Run Fully in Docker (Recommended for Server)
+This runs both the database and the trading bot in isolated containers.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+docker-compose up -d
 ```
 
-Initialize the database schema:
-
+View logs:
 ```bash
-python3 scripts/setup_db.py
+docker logs -f tradeagent_bot
 ```
 
-### 4. Running the Application
+#### Option B: Run Locally with Virtual Environment (Recommended for Development)
+Run the application code locally for development while keeping the database in Docker.
+
+1. **Start Database only**:
+   ```bash
+   docker-compose up -d postgres
+   ```
+
+2. **Create/Activate Virtual Environment**:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. **Install Dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Initialize Database**:
+   ```bash
+   python3 scripts/setup_db.py
+   ```
+
+### 4. Running the Application (Local Mode)
 
 Check system health:
 

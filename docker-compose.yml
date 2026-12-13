@@ -38,6 +38,8 @@ services:
     # Environment variables from .env file
     env_file:
       - .env
+    environment:
+      - POSTGRES_URL=postgresql+asyncpg://postgres:postgres@tradeagent_postgres:5432/trade_agent
 
     # Mount logs directory for persistence
     volumes:
