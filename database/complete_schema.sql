@@ -178,6 +178,23 @@ CREATE TABLE IF NOT EXISTS parameter_changes (
 );
 
 -- -----------------------------------------------------------------------------
+-- PART 4b: System Logs
+-- -----------------------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS system_logs (
+    id SERIAL PRIMARY KEY,
+    timestamp TIMESTAMPTZ DEFAULT NOW(),
+    level VARCHAR(10) NOT NULL,
+    module VARCHAR(50) NOT NULL,
+    message TEXT NOT NULL,
+    trace TEXT,
+    metadata JSONB
+);
+
+CREATE INDEX IF NOT EXISTS idx_system_logs_timestamp ON system_logs(timestamp DESC);
+CREATE INDEX IF NOT EXISTS idx_system_logs_level ON system_logs(level);
+
+-- -----------------------------------------------------------------------------
 -- PART 5: AI Orchestrator Decisions
 -- -----------------------------------------------------------------------------
 
